@@ -127,7 +127,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--rose);outline:0}
 footer{background:var(--deep);color:#fff;text-align:center;padding:4rem 1.5rem 2.5rem}
 footer .script{font-size:clamp(2.6rem,9vw,4rem)}
 footer a{color:#fff}footer p{opacity:.85}
-.petal{position:fixed;top:-30px;left:var(--x);width:var(--s);height:var(--s);background:radial-gradient(circle at 30% 30%,#fff,var(--rose));border-radius:80% 0 80% 0;opacity:.6;display:none;pointer-events:none;z-index:5}
+.petal{position:fixed;top:-30px;left:var(--x);width:var(--s);height:var(--s);object-fit:contain;opacity:.75;display:none;pointer-events:none;z-index:5;filter:drop-shadow(0 4px 6px rgba(138,74,94,.2))}
 
 .rv{opacity:1}
 @media(prefers-reduced-motion:no-preference){
@@ -144,18 +144,16 @@ footer a{color:#fff}footer p{opacity:.85}
 section{padding:6rem 1.5rem}
 .hero{position:relative;overflow:hidden;padding-top:4.5rem}
 [data-cn]{position:relative;overflow:hidden}
-.cn{position:absolute;top:0;width:clamp(110px,21vw,210px);aspect-ratio:1;pointer-events:none;opacity:.95;z-index:0}
+.cn{position:absolute;top:0;width:clamp(110px,21vw,210px);height:auto;pointer-events:none;opacity:.95;z-index:0;object-fit:contain}
 .cn.l{left:0}.cn.r{right:0;transform:scaleX(-1)}
-.toran{position:absolute;top:0;left:0;right:0;height:50px;z-index:3;pointer-events:none;
- background:radial-gradient(circle at 18px 0,var(--butter) 0 12px,transparent 13px) 0 0/36px 50px repeat-x,
- radial-gradient(circle at 0 0,var(--rose) 0 8px,transparent 9px) 0 0/36px 50px repeat-x,
- linear-gradient(#9fc2a6,#9fc2a6) 0 0/100% 3px no-repeat}
+.toran{position:absolute;top:0;left:0;right:0;height:76px;z-index:3;pointer-events:none;
+ background:url("images/border2.webp") repeat-x left top/auto 100%}
 footer{position:relative;padding-top:6rem}
-.fl{position:absolute;width:48px;height:48px;fill:var(--rose);opacity:.5;pointer-events:none}
+.fl{position:absolute;width:56px;height:56px;opacity:.85;pointer-events:none;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(138,74,94,.25))}
 .fl.a{left:7%;top:34%}.fl.b{right:8%;top:58%;width:34px;height:34px;fill:#f4b6c2}
 .ribbon{display:inline-block;padding:.5rem 2.4rem;margin-bottom:1.1rem;background:var(--deep);color:#fff!important;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%,16px 50%);filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
 .tl-sec .ribbon{background:#c08552}
-.orn{width:150px;height:30px;margin:.2rem auto 1.3rem;display:block}
+.orn{width:min(340px,72vw);height:auto;margin:.2rem auto 1.3rem;display:block}
 .alt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='%23d98fa0' fill-opacity='.1'%3E%3Cellipse cx='30' cy='22' rx='3' ry='7'/%3E%3Cellipse cx='30' cy='38' rx='3' ry='7'/%3E%3Cellipse cx='22' cy='30' rx='7' ry='3'/%3E%3Cellipse cx='38' cy='30' rx='7' ry='3'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,var(--blush),#fdeef0)}
 .names{text-shadow:0 6px 24px rgba(138,74,94,.18)}
 .scratch{outline:1px solid rgba(217,143,160,.8);outline-offset:7px}
@@ -396,8 +394,8 @@ body.go .hero .fl{animation:flIn 1.4s 1.7s forwards,bob 6s ease-in-out 1.7s infi
       <use href="#lamp" x="150" y="40"/><use href="#lamp" x="215" y="70"/><use href="#lamp" x="585" y="70"/><use href="#lamp" x="650" y="40"/>
     </svg>
   </div>
-  <svg class="fl a" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#bloom"/></svg><svg class="fl b" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#bloom"/></svg>
-  <svg class="arch" id="arch" viewBox="0 0 400 300" aria-hidden="true"><g id="archArt" transform="translate(125 70) scale(1.07)"><use href="#couple"/><use href="#p-garland"/></g></svg>
+  <img class="fl a" src="images/flower1.webp" alt="" aria-hidden="true"><img class="fl b" src="images/flower3.webp" alt="" aria-hidden="true">
+  <svg class="arch" id="arch" viewBox="0 0 400 300" aria-hidden="true"><g id="archArt" transform="translate(125 70) scale(1.07)"><use href="#couple"/><image href="images/garland.webp" x="38" y="52" width="64" height="60" preserveAspectRatio="xMidYMid meet"/></g></svg>
   <span class="tag">Together with our families</span>
   <h1 class="names script">Ashish <i>&amp;</i> Arti</h1>
   <p class="line">Salutations to Lord Ganesha, and blessings upon this new beginning.</p>
@@ -509,11 +507,13 @@ const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
 })();
 
 // Falling petals
-for (let i = 0; i < 12; i++) { const p = document.createElement("span"), r = Math.random; p.className = "petal";
-  p.style.cssText = `--x:${r()*100}%;--s:${9+r()*10}px;--d:${12+r()*10}s;--w:${-r()*16}s;--dx:${(r()-.5)*140}px`; document.body.appendChild(p); }
+const FLORALS = ["images/flower1.webp","images/flower2.webp","images/flower3.webp"];
+for (let i = 0; i < 12; i++) { const p = document.createElement("img"), r = Math.random; p.className = "petal";
+  p.src = FLORALS[(r() * FLORALS.length) | 0]; p.alt = ""; p.setAttribute("aria-hidden", "true");
+  p.style.cssText = `--x:${r()*100}%;--s:${12+r()*14}px;--d:${12+r()*10}s;--w:${-r()*16}s;--dx:${(r()-.5)*140}px`; document.body.appendChild(p); }
 
 // Optional content
-if (COUPLE_PHOTO) $("archArt").outerHTML = `<g><clipPath id="ac"><path d="M125 286V160a75 75 0 0 1 150 0V286z"/></clipPath><image href="${COUPLE_PHOTO}" x="125" y="85" width="150" height="201" preserveAspectRatio="xMidYMid slice" clip-path="url(#ac)"/><path d="M125 286V160a75 75 0 0 1 150 0V286z" fill="none" stroke="#fff" stroke-width="4"/></g>`;
+if (COUPLE_PHOTO) $("archArt").outerHTML = `<g><clipPath id="ac"><path d="M125 286V160a75 75 0 0 1 150 0V286z"/></clipPath><image href="${COUPLE_PHOTO}" x="125" y="85" width="150" height="201" preserveAspectRatio="xMidYMid slice" clip-path="url(#ac)"/><image href="images/garland.webp" x="156" y="224" width="88" height="56" preserveAspectRatio="xMidYMid meet"/><path d="M125 286V160a75 75 0 0 1 150 0V286z" fill="none" stroke="#fff" stroke-width="4"/></g>`;
 document.querySelectorAll(".tl-item .art").forEach((a,i) => { if (!EVENT_IMGS[i]) return;
   const im = new Image(); im.src = EVENT_IMGS[i]; im.alt = a.closest(".tl-item").querySelector("h3").textContent; im.className = "art ph"; im.loading = "lazy"; a.replaceWith(im); });
 if (PHOTOS.length) { $("moments").hidden = false;
@@ -581,10 +581,10 @@ if (HERO_BG) { const b = $("heroBg"); b.style.backgroundImage = `url("${HERO_BG}
 
 // ===== refinement layer =====
 document.querySelectorAll("[data-cn]").forEach(s => s.insertAdjacentHTML("afterbegin",
-  '<svg class="cn l" viewBox="0 0 160 160" aria-hidden="true"><use href="#corner"/></svg><svg class="cn r" viewBox="0 0 160 160" aria-hidden="true"><use href="#corner"/></svg>'));
+  '<img class="cn l" src="images/corner.webp" alt=""><img class="cn r" src="images/corner.webp" alt="">'));
 document.querySelectorAll("section > .in > .tag, section > .in > div > .tag").forEach(t => t.classList.add("ribbon"));
 document.querySelectorAll("section > .in > h2, section > .in > div > h2").forEach(h =>
-  h.insertAdjacentHTML("afterend", '<svg class="orn" viewBox="0 0 150 30" aria-hidden="true"><use href="#orn"/></svg>'));
+  h.insertAdjacentHTML("afterend", '<img class="orn" src="images/divider.webp" alt="">'));
 const prog = $("prog"); let tickP = false;
 addEventListener("scroll", () => { if (tickP) return; tickP = true; requestAnimationFrame(() => {
   prog.style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight || 1)})`; tickP = false; }); }, {passive:true});

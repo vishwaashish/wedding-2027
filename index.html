@@ -458,7 +458,7 @@ body.go .hero .fl{animation:flIn 1.4s 1.7s forwards,bob 6s ease-in-out 1.7s infi
 </div></section>
 
 <section id="venues"><div class="in">
-  <div class="venue rv"><div class="vt"><span class="tag">Tilak</span><h2>Green Garden</h2><p>Near Jawahar School, Sakhareu, Khaga, Fatehpur (U.P.)<br>26 January 2027</p><br><a class="btn" href="https://maps.app.goo.gl/NmSccsXvXXjbQLsU6" target="_blank" rel="noopener">Get Directions</a></div>
+  <div class="venue rv"><div class="vt"><span class="tag">Tilak</span><h2>Green Garden</h2><p>Near Jawahar School, Khakhareu, Khaga, Fatehpur (U.P.)<br>26 January 2027</p><br><a class="btn" href="https://maps.app.goo.gl/NmSccsXvXXjbQLsU6" target="_blank" rel="noopener">Get Directions</a></div>
     <div class="mframe"><span class="seal"><b>26</b>Jan</span><iframe title="Green Garden map" loading="lazy" src="https://maps.google.com/maps?q=25.614688,81.133222&output=embed"></iframe></div></div>
   <div class="venue rv"><div class="vt"><span class="tag">Wedding</span><h2>Bandhan Garden</h2><p>Shyam Nagar, Karikan, Uttar Pradesh<br>29 January 2027</p><br><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Bandhan+Garden+Shyam+Nagar+Karikan" target="_blank" rel="noopener">Get Directions</a></div>
     <div class="mframe"><span class="seal"><b>29</b>Jan</span><iframe title="Bandhan Garden map" loading="lazy" src="https://maps.google.com/maps?q=Bandhan%20Garden%20Shyam%20Nagar%20Karikan&output=embed"></iframe></div></div>
@@ -550,7 +550,7 @@ tick(); setInterval(tick, 1000);
 
 // Add to calendar (.ics) + share
 $("addcal").onclick = () => {
-  const evs = [["Tilak","20270126","Green Garden, Sakhareu, Khaga, Fatehpur"],["Haldi","20270127","Venue to be shared by the family"],["Sangeet","20270128","Venue to be shared by the family"],["Wedding & Baraat","20270129","Bandhan Garden, Shyam Nagar, Karikan, Uttar Pradesh"]];
+  const evs = [["Tilak","20270126","Green Garden, Khakhareu, Khaga, Fatehpur"],["Haldi","20270127","Venue to be shared by the family"],["Sangeet","20270128","Venue to be shared by the family"],["Wedding & Baraat","20270129","Bandhan Garden, Shyam Nagar, Karikan, Uttar Pradesh"]];
   const esc = s => s.replace(/,/g, "\\,");
   const next = dt => { const x = new Date(Date.UTC(+dt.slice(0,4), +dt.slice(4,6)-1, +dt.slice(6,8)+1)); return x.toISOString().slice(0,10).replace(/-/g,""); };
   const stamp = new Date().toISOString().replace(/[-:]/g,"").split(".")[0] + "Z";
